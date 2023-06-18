@@ -99,7 +99,7 @@ Once this conversion is made, it calls the moveServos() function to write the se
   
 If the input equals "BLINK", it blinks the built-in LED on the arduino 2 times.
 
-## convertDataToWishPos()
+## convertDataToWishPos(String data)
 ```c
 void convertDataToWishPos(String data)
 {
@@ -156,7 +156,7 @@ void initServos()
 ```
 This function initializes all servos by looping through the servos array and attach each servo to their designated pin. The designated pin is reliant on the ```pinOffset``` variable, which dictates which pin the first servo is allocated to.
 
-## restorePos()
+## restorePos(int posArr[])
 ```c
 void restorePos(int posArr[])
 {
