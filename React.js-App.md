@@ -29,9 +29,11 @@ We then pass the state down where it is then used in our Connected component, or
   
 We can also see the conditional operator in play here, which works essentially like an if statement, which returns a different value relative to whether or not the condition given is true.
 
-# /hooks/SerialController.js
+# /hooks/
 
-## selectDevice()
+## SerialController.js
+
+### selectDevice()
 ```js
 export async function selectDevice() {
   let device = await navigator.serial.requestPort()
