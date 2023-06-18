@@ -167,4 +167,4 @@ void restorePos(int posArr[])
   }
 }
 ```
-This function quickly restores the position of the servos by iteratively writing them to the int array posArr given through it's parameter.
+This function quickly restores the position of the servos by iteratively writing their position to be equal to the position in the given posArr, while also setting the servos_currPos array to reflect upon the new positional array.
