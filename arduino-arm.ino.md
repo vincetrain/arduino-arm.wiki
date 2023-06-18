@@ -28,7 +28,7 @@ Here, you can see:
 - ```int msdelay```, an int containing the delay between each movement of the motor measured in milliseconds,
 - and ```String dataIn```, a String containing the data inputted from serial.
 
-## Setup
+## setup
 ```c
 void setup()
 {
@@ -50,7 +50,7 @@ In the setup function, we initialize a variety of the variables mentioned above,
 - ```initServos()``` executes the initServos function to initialize all servo motors,
 - ```restorePos(servos_defaultPos)``` restores the servo motors to their default positions as specified within the servos_defaultPos array.
 
-## Loop
+## loop
 ```c
 void loop()
 {
