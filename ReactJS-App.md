@@ -90,7 +90,7 @@ export default function Slider({className, changePos, posArray, idx, label, min,
   )
 }
 ```
-This component is a custom ReactJS component which returns a slider that can be used to change the position of a servo motor.  
+This component is a custom ReactJS component which returns a slider that can be used to change the position of a Servo motor.  
   
 This component takes the properties:
 <ul>
@@ -164,10 +164,10 @@ export default function Connected({device, className}) {
   );
 }
 ```
-The above is a custom ReactJS component that returns a ```div``` containing multiple ```Slider``` components along with a reset button that can be used to adjust the position of each servo motor.  
+The above is a custom ReactJS component that returns a ```div``` containing multiple ```Slider``` components along with a reset button that can be used to adjust the position of each Servo motor.  
 This is done by passing the ```changePos``` and ```posArray``` state into each ```Slider``` which changes ```posArray``` dynamically as the slider is interacted with.  
 It uses useEffect to check for each time the DOM is updated (which happens everytime the sliders are interacted with) and sends a string containing "WRITE", plus the string equivalent of ```posArray``` to the device's serial input stream using my ```write()``` function whenever the interaction finishes.  
-If the user chooses to click "reset", the ```handleReset()``` function executes and sets posArr to ```[90,120,180,0,0,170]```, the default positions of each servo motor.
+If the user chooses to click "reset", the ```handleReset()``` function executes and sets posArr to ```[90,120,180,0,0,170]```, the default positions of each Servo motor.
 
 ### handleReset()
 ```js
