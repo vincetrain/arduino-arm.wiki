@@ -2,7 +2,7 @@
 
 In this wiki, you will find an explanation on the code that builds this project.  
   
-<a href="https://github.com/vincetrain/arduino-arm/wiki/Arduino">🦾 Arduino</a>
+<a href="https://github.com/vincetrain/arduino-arm/wiki/Arduino">🦾 Arduino</a>  
 <a href="https://github.com/vincetrain/arduino-arm/wiki/ReactJS-App">🔧 ReactJS App</a>
   
 
