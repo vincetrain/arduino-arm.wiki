@@ -91,14 +91,14 @@ void loop()
 }
 ```
 First the code checks if a serial connection is available, and takes input from serial if available.  
-Then, it compares the input to determine what operation to perform on the motors and arduino.  
+Then, it compares the input to determine what operation to perform on the motors and Arduino.  
   
 If the input equals "READ", it calls the ```restorePos(servos_defaultPos)``` to reset the servo into its default positions.
   
-If the first five letters of the input spell out "WRITE", then the arduino will perform a write operation on each motor by converting the positions (or wish positions) given by the input into something the arduino can use.  
+If the first five letters of the input spell out "WRITE", then the Arduino will perform a write operation on each motor by converting the positions (or wish positions) given by the input into something the Arduino can use.  
 Once this conversion is made, it calls the ```moveServos()``` function to write the servos into the desired positions.  
   
-If the input equals "BLINK", it blinks the built-in LED on the arduino 2 times.
+If the input equals "BLINK", it blinks the built-in LED on the Arduino 2 times.
 
 ## convertDataToWishPos(String data)
 ```c
@@ -140,7 +140,7 @@ void moveServos()
   }
 }
 ```
-This function smoothly moves the motors by iterating through each motor, then moving the motor by +1 or -1 degrees and updating the ```servos_currPos``` to fit the new position, relative to the difference between the current position of the motor. Between each write, the arduino waits ```msdelay``` milliseconds to control the speed of the motor.
+This function smoothly moves the motors by iterating through each motor, then moving the motor by +1 or -1 degrees and updating the ```servos_currPos``` to fit the new position, relative to the difference between the current position of the motor. Between each write, the Arduino waits ```msdelay``` milliseconds to control the speed of the motor.
 
 ## initServos()
 ```c
