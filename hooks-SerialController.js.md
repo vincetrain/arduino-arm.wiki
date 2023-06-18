@@ -20,6 +20,6 @@ This function uses the built in Chrome navigator to prompt the user to choose an
 This function is then exported so that it can be used in files outside of the current one.
 
 ### Concepts
-<a href="https://www.w3docs.com/learn-javascript/async-await.html"><i>Async functions</i> and the <a href="https://www.w3docs.com/learn-javascript/async-await.html"><i>await</i></a> keyword is seen in this function.  
-An asynchronous function is a function that is able to run simultaneous to other functions, and await is a keyword that tells the webapp to wait until the line is complete before performing any other operations.  
-We 
+<a href="https://www.w3docs.com/learn-javascript/async-await.html"><i>Async functions</i></a> and the <a href="https://www.w3docs.com/learn-javascript/async-await.html"><i>await</i></a> keyword is seen in this function.  
+An asynchronous function is a function that returns a promise, and await is a keyword tells the program to wait until the line is complete before performing any other operations.  
+We use this to ensure a promise is made that can return the device to the webapp for use.
