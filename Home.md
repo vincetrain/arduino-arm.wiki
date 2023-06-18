@@ -10,6 +10,8 @@ In this wiki, you will find an explanation on the code that builds this project.
   
 Knowledge of React.js and C will help.
 
+## Setting everything up
+
 Follow the steps below to run this project:
 <ol>
   <li>Flash arduino-arm.ino onto your Arduino Uno R3</li>
@@ -18,8 +20,6 @@ Follow the steps below to run this project:
   <li>Power on the Arduino and connect it to your device</li>
   <li>Connect the webapp by either running it locally, or through the <a href="https://vincetrain.github.io/arduino-arm/">Github repository's page</a>, to your Arduino and enjoy</li>
 </ol>
-
-## Setting everything up
 
 ### Parts Required
 <ul>
