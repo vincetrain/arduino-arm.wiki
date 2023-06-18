@@ -22,6 +22,7 @@ export default function App() {
 ```
 
 The above represents the App component, which presents two React components to the user, hidden relative to the connection status of their device. If a device is not connected, the NotConnected component will be shown, else the Connected component will be shown.  
+  
 A few important React concepts are seen here: <i><a href="https://react.dev/learn/sharing-state-between-components">sharing states</a></i> and <i><a href="https://react.dev/reference/react/useState">useState</a></i>.  
 Here, we use useState to maintain a constant, yet mutable variable that helps us maintain the device connection, even as the component or DOM is being reloaded.  
 We then pass the state down where it is then used in our Connected component, or modified in our NotConnected component.  
