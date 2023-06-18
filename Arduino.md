@@ -24,7 +24,7 @@ At the top of the file, you can see the initialization of various global variabl
 Here, you can see:
 - ```Servo servos[6]```, a Servo array that holds all of our servo motors,
 - ```const int servos_defaultPos[6]```, an immutable int array that holds the default positions of the motors,
-- ```int servos_savedPos[6]```, ```int servos_currPos[6]```, ```int servos_wishPos[6]```, int arrays that contain the previous positions, current positions, and desired positions of our servo motors,
+- ```int servos_savedPos[6]```, ```int servos_currPos[6]```, ```int servos_wishPos[6]```, int arrays that contain the previous positions, current positions, and desired positions of our Servo motors,
 - ```int pinOffset```, an int containing the offset from 0, of which pin is allocated to the first motor,
 - ```int msdelay```, an int containing the delay between each movement of the motor measured in milliseconds,
 - and ```String dataIn```, a String containing the data inputted from serial.
@@ -48,8 +48,8 @@ In the setup function, we initialize a variety of the variables mentioned above,
 - ```pinMode(1, OUTPUT)``` initializes pin 1 to be used as serial output,
 - ```Serial.begin(38400)``` opens serial port with baud rate 38400,
 - ```Serial.setTimeout(100)``` sets timeout for serial inputs,
-- ```initServos()``` executes the initServos function to initialize all servo motors,
-- ```restorePos(servos_defaultPos)``` restores the servo motors to their default positions as specified within the servos_defaultPos array.
+- ```initServos()``` executes the initServos function to initialize all Servo motors,
+- ```restorePos(servos_defaultPos)``` restores the Servo motors to their default positions as specified within the servos_defaultPos array.
 
 ## loop()
 ```c
@@ -93,10 +93,10 @@ void loop()
 First the code checks if a serial connection is available, and takes input from serial if available.  
 Then, it compares the input to determine what operation to perform on the motors and Arduino.  
   
-If the input equals "READ", it calls the ```restorePos(servos_defaultPos)``` to reset the servo into its default positions.
+If the input equals "READ", it calls the ```restorePos(servos_defaultPos)``` to reset the Servo into its default positions.
   
 If the first five letters of the input spell out "WRITE", then the Arduino will perform a write operation on each motor by converting the positions (or wish positions) given by the input into something the Arduino can use.  
-Once this conversion is made, it calls the ```moveServos()``` function to write the servos into the desired positions.  
+Once this conversion is made, it calls the ```moveServos()``` function to write the Servos into the desired positions.  
   
 If the input equals "BLINK", it blinks the built-in LED on the Arduino 2 times.
 
@@ -155,7 +155,7 @@ void initServos()
   }
 }
 ```
-This function initializes all servos by looping through the servos array and attach each servo to their designated pin. The designated pin is reliant on the ```pinOffset``` variable, which dictates which pin the first servo is allocated to.
+This function initializes all Servos by looping through the ```servos``` array and attach each Servo to their designated pin. The designated pin is reliant on the ```pinOffset``` variable, which dictates which pin the first Servo is allocated to.
 
 ## restorePos(int posArr[])
 ```c
@@ -168,4 +168,4 @@ void restorePos(int posArr[])
   }
 }
 ```
-This function quickly restores the position of the servos by iteratively writing their position to be equal to the position in the given ```posArr```, while also setting the ```servos_currPos``` array to reflect upon the new positional array.
+This function quickly restores the position of the Servos by iteratively writing their position to be equal to the position in the given ```posArr```, while also setting the ```servos_currPos``` array to reflect upon the new positional array.
