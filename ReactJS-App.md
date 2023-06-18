@@ -164,4 +164,53 @@ export default function Connected({device, className}) {
   );
 }
 ```
+The above is a custom ReactJS component that returns a ```div``` containing multiple ```Slider``` components along with a reset button that can be used to adjust the position of each servo motor.  
+This is done by passing the ```changePos``` and ```posArray``` state into each ```Slider``` which changes ```posArray``` dynamically as the slider is interacted with.  
+It uses useEffect to check for each time the DOM is updated (which happens everytime the sliders are interacted with) and sends a string containing "WRITE", plus the string equivalent of ```posArray``` to the device's serial input stream using my ```write()``` function whenever the interaction finishes.  
+If the user chooses to click "reset", the ```handleReset()``` function executes and sets posArr to ```[90,120,180,0,0,170]```, the default positions of each servo motor.
 
+### handleReset()
+```js
+function handleReset() {
+  console.log("Resetting..");
+  changePos([90,120,180,0,0,170])
+}
+```
+This function resets ```posArray``` by calling the associated ```changePos``` useState function and setting the value to ```[90,120,180,0,0,170]```.
+
+# /pages/NotConnected/NotConnected.jsx
+```js
+import './NotConnected.scss';
+
+import errorGif from '../../assets/images/cat-kitten.gif'
+
+import {selectDevice} from '../../hooks/SerialController';
+
+export default function NotConnected({changeDevice, className}) {
+  async function handleClick() {
+    let device = await selectDevice();
+    changeDevice(device);
+  }
+
+  return (
+    <div className={'notconnected-container ' + className}>
+      <img src={errorGif} />
+      <h1>Uh oh, you aren't connected to a device yet.</h1>
+      <button onClick={handleClick}>
+        Connect device +
+      </button>
+    </div>
+  );
+}
+```
+The above function is a ReactJS custom component that returns a ```div``` containing a gif of a cute cat, alongside a prompt to the user that they are not connected to a device yet and a button to connect a device.  
+When the connect button is clicked, the ```handleClick()``` function is executed to help the user select a serial device to connect to.  
+
+### handleClick()
+```js
+async function handleClick() {
+  let device = await selectDevice();
+  changeDevice(device);
+}
+```
+This function uses my ```selectDevice()``` function to prompt the user to select a serial device, and then uses ```changeDevice()``` to change the device to the selected device.
