@@ -28,7 +28,7 @@ Here, you can see:
 - ```int msdelay```, an int containing the delay between each movement of the motor measured in milliseconds,
 - and ```String dataIn```, a String containing the data inputted from serial.
 
-## setup
+## setup()
 ```c
 void setup()
 {
@@ -50,7 +50,7 @@ In the setup function, we initialize a variety of the variables mentioned above,
 - ```initServos()``` executes the initServos function to initialize all servo motors,
 - ```restorePos(servos_defaultPos)``` restores the servo motors to their default positions as specified within the servos_defaultPos array.
 
-## loop
+## loop()
 ```c
 void loop()
 {
@@ -99,7 +99,7 @@ Once this conversion is made, it calls the moveServos() function to write the se
   
 If the input equals "BLINK", it blinks the built-in LED on the arduino 2 times.
 
-## convertDataToWishPos
+## convertDataToWishPos()
 ```c
 void convertDataToWishPos(String data)
 {
@@ -121,7 +121,7 @@ This is done through a chunking method where it uses substring to chunk and toke
 This assumes that String data is given such that each positional value is delimited by a comma delimiter.  
 ex: ```String data = 180,143,123,80,125,69```
 
-## moveServos
+## moveServos()
 ```c
 void moveServos()
 {
@@ -141,7 +141,7 @@ void moveServos()
 ```
 This function smoothly moves the motors by iterating through each motor, then moving the motor by +1 or -1 degrees, relative to the difference between the current position of the motor. Between each write, the arduino waits ```msdelay``` milliseconds to control the speed of the motor.
 
-## initServos
+## initServos()
 ```c
 void initServos()
 {
@@ -156,7 +156,7 @@ void initServos()
 ```
 This function initializes all servos by looping through the servos array and attach each servo to their designated pin. The designated pin is reliant on the ```pinOffset``` variable, which dictates which pin the first servo is allocated to.
 
-## restorePos
+## restorePos()
 ```c
 void restorePos(int posArr[])
 {
