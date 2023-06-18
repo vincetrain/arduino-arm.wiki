@@ -139,7 +139,7 @@ void moveServos()
   }
 }
 ```
-This function smoothly moves the motors by iterating through each motor, then moving the motor by +1 or -1 degrees, relative to the difference between the current position of the motor. Between each write, the arduino waits ```msdelay``` milliseconds to control the speed of the motor.
+This function smoothly moves the motors by iterating through each motor, then moving the motor by +1 or -1 degrees and updating the servos_currPos to fit the new position, relative to the difference between the current position of the motor. Between each write, the arduino waits ```msdelay``` milliseconds to control the speed of the motor.
 
 ## initServos()
 ```c
