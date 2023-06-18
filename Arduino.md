@@ -93,10 +93,10 @@ void loop()
 First the code checks if a serial connection is available, and takes input from serial if available.  
 Then, it compares the input to determine what operation to perform on the motors and arduino.  
   
-If the input equals "READ", it calls the restorePos(servos_defaultPos) to reset the servo into its default positions.
+If the input equals "READ", it calls the ```restorePos(servos_defaultPos)``` to reset the servo into its default positions.
   
 If the first five letters of the input spell out "WRITE", then the arduino will perform a write operation on each motor by converting the positions (or wish positions) given by the input into something the arduino can use.  
-Once this conversion is made, it calls the moveServos() function to write the servos into the desired positions.  
+Once this conversion is made, it calls the ```moveServos()``` function to write the servos into the desired positions.  
   
 If the input equals "BLINK", it blinks the built-in LED on the arduino 2 times.
 
@@ -117,9 +117,9 @@ void convertDataToWishPos(String data)
   }
 }
 ```
-This function converts the given String, data, into an int array, which is then fed into the servos_wishPos array to update the desired positions of the motors.
-This is done through a chunking method where it uses substring to chunk and tokenize each given position and writes it into servos_wishPos, for each servos_wishPos index.
-This assumes that String data is given such that each positional value is delimited by a comma delimiter.  
+This function converts the given String, data, into an int array, which is then fed into the ```servos_wishPos``` array to update the desired positions of the motors.
+This is done through a chunking method where it uses substring to chunk and tokenize each given position and writes it into ```servos_wishPos```, for each ```servos_wishPos``` index.
+This assumes that String ```data``` is given such that each positional value is delimited by a comma delimiter.  
 ex: ```String data = 180,143,123,80,125,69```
 
 ## moveServos()
@@ -140,7 +140,7 @@ void moveServos()
   }
 }
 ```
-This function smoothly moves the motors by iterating through each motor, then moving the motor by +1 or -1 degrees and updating the servos_currPos to fit the new position, relative to the difference between the current position of the motor. Between each write, the arduino waits ```msdelay``` milliseconds to control the speed of the motor.
+This function smoothly moves the motors by iterating through each motor, then moving the motor by +1 or -1 degrees and updating the ```servos_currPos``` to fit the new position, relative to the difference between the current position of the motor. Between each write, the arduino waits ```msdelay``` milliseconds to control the speed of the motor.
 
 ## initServos()
 ```c
@@ -168,4 +168,4 @@ void restorePos(int posArr[])
   }
 }
 ```
-This function quickly restores the position of the servos by iteratively writing their position to be equal to the position in the given posArr, while also setting the servos_currPos array to reflect upon the new positional array.
+This function quickly restores the position of the servos by iteratively writing their position to be equal to the position in the given ```posArr```, while also setting the ```servos_currPos``` array to reflect upon the new positional array.
